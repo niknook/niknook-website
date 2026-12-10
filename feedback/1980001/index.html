@@ -27,6 +27,7 @@ p{margin:0}
 .btn{display:block;text-decoration:none;font-weight:700;font-size:1.15rem;padding:16px 18px;border-radius:999px;border:2px solid var(--navy);color:var(--navy);background:transparent}
 .btn.primary{background:var(--coral);border-color:var(--coral);color:var(--navy)}
 .btn:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.btn:active,.btn.tapped{background:var(--coral);border-color:var(--coral);color:var(--navy)}
 .btn:active{transform:translateY(1px)}
 .small{font-size:.85rem;color:var(--muted)}
 footer{font-size:.85rem;color:#C9CDE0;text-align:center;margin-top:18px}
@@ -53,6 +54,20 @@ footer a{color:var(--cream)}
   if(!/^fr/i.test(l)){var b=document.getElementById('btns'),fr=document.getElementById('fr'),en=document.getElementById('en');
     b.insertBefore(en,fr);en.classList.add('primary');fr.classList.remove('primary');}
 }catch(e){}})();
+</script>
+<script>
+(function(){
+  document.querySelectorAll('.btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      if(e.metaKey||e.ctrlKey||e.shiftKey) return;
+      e.preventDefault();
+      document.querySelectorAll('.btn').forEach(function(o){o.classList.remove('primary','tapped')});
+      b.classList.add('tapped');
+      var h=b.href; setTimeout(function(){location.href=h},220);
+    });
+  });
+  window.addEventListener('pageshow',function(e){if(e.persisted){document.querySelectorAll('.btn.tapped').forEach(function(b){b.classList.remove('tapped')});}});
+})();
 </script>
 </body>
 </html>
